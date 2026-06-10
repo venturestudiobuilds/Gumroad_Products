@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="MindPalace — walk through your knowledge. A spatial learning prototype that turns revision into a place you can remember." />
+  <title>MindPalace — Walk Through Your Knowledge</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a12'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23e9c46a'%3E%E2%97%88%3C/text%3E%3C/svg%3E" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#0a0a12" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-reduced-motion="false">
+
+  <!-- ===================== AMBIENT BACKGROUND ===================== -->
+  <div class="bg-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <!-- ===================== TOP BAR ===================== -->
+  <header class="topbar" id="topbar">
+    <div class="brand" data-nav="landing" role="button" tabindex="0" aria-label="MindPalace home">
+      <span class="brand-mark">◈</span>
+      <span class="brand-name">Mind<strong>Palace</strong></span>
+    </div>
+
+    <nav class="topnav" aria-label="Primary">
+      <button class="topnav-btn" data-nav="hall">Palace</button>
+      <button class="topnav-btn" data-nav="recall">Recall</button>
+      <button class="topnav-btn" data-nav="teacher">Teacher</button>
+      <button class="topnav-btn" data-nav="roadmap">Roadmap</button>
+    </nav>
+
+    <div class="topbar-right">
+      <div class="progress-pill" id="progressPill" title="Memory anchors discovered">
+        <svg class="ring" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+          <circle class="ring-track" cx="17" cy="17" r="14" />
+          <circle class="ring-fill" id="ringFill" cx="17" cy="17" r="14" />
+        </svg>
+        <span class="progress-pill-label"><span id="progressCount">0</span><span class="progress-pill-total">/<span id="progressTotal">0</span></span></span>
+      </div>
+      <button class="icon-btn" id="motionToggle" title="Toggle reduced motion / accessibility mode" aria-pressed="false">
+        <span class="icon-btn-glyph">✦</span>
+        <span class="icon-btn-text">Calm mode</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================== LANDING ===================== -->
+  <main>
+  <section class="screen screen--active" id="screen-landing" data-screen="landing">
+    <div class="landing">
+      <div class="landing-glow" aria-hidden="true"></div>
+      <p class="eyebrow">Spatial learning · Prototype v0.1</p>
+      <h1 class="landing-title">Walk through<br /><span class="grad-text">your knowledge.</span></h1>
+      <p class="landing-sub">
+        MindPalace turns a topic into a place you can explore. Every room holds a concept.
+        Every object becomes a memory anchor. Learn by moving through ideas — not staring at notes.
+      </p>
+
+      <div class="landing-cta">
+        <button class="btn btn--primary" data-nav="hall">
+          Enter the Learning Hall <span class="btn-arrow">→</span>
+        </button>
+        <button class="btn btn--ghost" data-nav="how">How it works</button>
+      </div>
+
+      <div class="topic-chip">
+        <span class="topic-chip-dot"></span>
+        Today's palace: <strong>The Human Body</strong>
+      </div>
+
+      <ul class="landing-features">
+        <li><span class="feat-emoji">🧭</span><div><strong>Spatial recall</strong><p>Memory follows place. Rooms make facts stick.</p></div></li>
+        <li><span class="feat-emoji">🎯</span><div><strong>Active learning</strong><p>Click, discover, and test — not passive reading.</p></div></li>
+        <li><span class="feat-emoji">♿</span><div><strong>Built for every mind</strong><p>ADHD &amp; dyslexia-friendly modes baked in.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== HOW IT WORKS / ONBOARDING ===================== -->
+  <section class="screen" id="screen-how" data-screen="how">
+    <div class="container narrow">
+      <p class="eyebrow center">The technique, made visual</p>
+      <h2 class="section-title center">How a Memory Palace works</h2>
+      <p class="section-lead center">
+        The "method of loci" is 2,000 years old and used by every world memory champion.
+        You attach ideas to places you can picture. MindPalace makes that palace real and clickable.
+      </p>
+
+      <ol class="how-steps">
+        <li class="how-step">
+          <span class="how-num">1</span>
+          <h3>Enter a topic</h3>
+          <p>A subject becomes a building. Each subtopic becomes a room you can walk into.</p>
+        </li>
+        <li class="how-step">
+          <span class="how-num">2</span>
+          <h3>Find the anchors</h3>
+          <p>Inside each room, glowing objects hold facts. A red truck might mean "blood carries oxygen".</p>
+        </li>
+        <li class="how-step">
+          <span class="how-num">3</span>
+          <h3>Walk &amp; recall</h3>
+          <p>Re-walk the palace in your mind. The scene returns — and the knowledge comes with it.</p>
+        </li>
+      </ol>
+
+      <div class="center">
+        <button class="btn btn--primary" data-nav="hall">Begin the walkthrough <span class="btn-arrow">→</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ENTRANCE HALL ===================== -->
+  <section class="screen" id="screen-hall" data-screen="hall">
+    <div class="container">
+      <div class="hall-head">
+        <div>
+          <p class="eyebrow">The Learning Hall · The Human Body</p>
+          <h2 class="section-title">Choose a room to explore</h2>
+        </div>
+        <p class="hall-guide" id="hallGuide">
+          <span class="guide-avatar">🦉</span>
+          <span><strong>Athena</strong>, your palace guide: “Start anywhere. Each door holds one idea — and a few things worth clicking.”</span>
+        </p>
+      </div>
+
+      <div class="hall-grid" id="hallGrid">
+        <!-- room doors injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ROOM (walkthrough) ===================== -->
+  <section class="screen" id="screen-room" data-screen="room">
+    <div class="room-stage" id="roomStage">
+      <!-- Room scene -->
+      <div class="room-scene" id="roomScene">
+        <div class="room-depth" aria-hidden="true">
+          <span class="depth-floor"></span>
+          <span class="depth-wall"></span>
+        </div>
+        <!-- clickable objects injected here -->
+      </div>
+
+      <!-- Room HUD -->
+      <div class="room-hud">
+        <button class="hud-back" data-nav="hall">← Hall</button>
+        <div class="room-hud-title">
+          <span class="room-hud-icon" id="roomIcon">❤️</span>
+          <div>
+            <h2 id="roomName">The Heart Room</h2>
+            <p id="roomTagline">The pump that never rests.</p>
+          </div>
+        </div>
+        <div class="room-hud-progress">
+          <span id="roomProgressText">0 / 0 anchors</span>
+          <div class="mini-bar"><span class="mini-bar-fill" id="roomBarFill"></span></div>
+        </div>
+      </div>
+
+      <!-- Object navigation between rooms -->
+      <div class="room-nav">
+        <button class="room-nav-btn" id="prevRoom" aria-label="Previous room">◄</button>
+        <button class="room-nav-btn" id="nextRoom" aria-label="Next room">►</button>
+      </div>
+
+      <!-- Mini map -->
+      <aside class="minimap" id="minimap" aria-label="Palace mini map">
+        <p class="minimap-title">Palace map</p>
+        <ul class="minimap-list" id="minimapList"></ul>
+        <button class="btn btn--mini" id="recallFromRoom" data-nav="recall">Test recall →</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===================== RECALL / QUIZ ===================== -->
+  <section class="screen" id="screen-recall" data-screen="recall">
+    <div class="container narrow">
+      <p class="eyebrow center">Recall mode</p>
+      <h2 class="section-title center">Walk it back from memory</h2>
+      <p class="section-lead center">No notes. Just the palace in your head. Match the memory anchor to the fact it holds.</p>
+
+      <div class="quiz-card" id="quizCard">
+        <!-- quiz injected -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TEACHER MODE ===================== -->
+  <section class="screen" id="screen-teacher" data-screen="teacher">
+    <div class="container">
+      <p class="eyebrow center">Teacher mode · preview</p>
+      <h2 class="section-title center">Build a palace from your lesson</h2>
+      <p class="section-lead center">A mock-up of how a teacher would turn notes into a walkthrough and track a class. Demo data only — no real student information.</p>
+
+      <div class="teacher-grid">
+        <!-- Builder mock -->
+        <div class="panel">
+          <h3 class="panel-title">① Paste your lesson notes</h3>
+          <textarea class="notes-input" id="notesInput" spellcheck="false">The heart pumps blood around the body.
+Red blood cells carry oxygen.
+The brain controls memory and movement.
+Lungs exchange oxygen and carbon dioxide.</textarea>
+          <button class="btn btn--primary btn--block" id="generateRooms">✦ Generate memory rooms</button>
+          <div class="generated" id="generatedRooms" hidden>
+            <p class="generated-label">Suggested rooms &amp; anchors</p>
+            <ul id="generatedList"></ul>
+          </div>
+        </div>
+
+        <!-- Class dashboard mock -->
+        <div class="panel">
+          <h3 class="panel-title">② Class progress dashboard</h3>
+          <p class="panel-sub">Year 9 · Biology · “The Human Body” journey</p>
+          <table class="class-table">
+            <thead><tr><th>Student</th><th>Rooms</th><th>Recall</th></tr></thead>
+            <tbody id="classTable"></tbody>
+          </table>
+          <div class="panel-foot">
+            <span class="legend"><i class="dot dot-done"></i>Completed</span>
+            <span class="legend"><i class="dot dot-part"></i>In progress</span>
+            <span class="legend"><i class="dot dot-none"></i>Not started</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="teacher-tools">
+        <h3 class="panel-title center">What teachers could do</h3>
+        <div class="tool-chips" id="teacherChips"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ROADMAP ===================== -->
+  <section class="screen" id="screen-roadmap" data-screen="roadmap">
+    <div class="container">
+      <p class="eyebrow center">Where this goes next</p>
+      <h2 class="section-title center">The road to a learning platform</h2>
+      <p class="section-lead center">This prototype is the first room. Here's the building we want to grow into.</p>
+
+      <div class="roadmap" id="roadmap"></div>
+
+      <div class="themes">
+        <h3 class="panel-title center">Palace themes (future)</h3>
+        <div class="theme-row" id="themeRow"></div>
+      </div>
+
+      <footer class="site-foot">
+        <p><strong>MindPalace</strong> — Walk through your knowledge.</p>
+        <p class="muted">Prototype · front-end only · demo data only · school-safe by design.</p>
+      </footer>
+    </div>
+  </section>
+  </main>
+
+  <!-- ===================== FACT CARD MODAL ===================== -->
+  <div class="modal-overlay" id="modalOverlay" hidden>
+    <div class="fact-card" id="factCard" role="dialog" aria-modal="true" aria-labelledby="factTitle">
+      <button class="fact-close" id="factClose" aria-label="Close">✕</button>
+      <div class="fact-emoji" id="factEmoji">❤️</div>
+      <span class="fact-anchor-tag" id="factAnchorTag">Memory anchor</span>
+      <h3 class="fact-title" id="factTitle">Fact title</h3>
+      <p class="fact-anchor" id="factAnchor">The visual scene that holds this idea.</p>
+      <p class="fact-body" id="factBody">The explanation.</p>
+      <div class="fact-foot">
+        <span class="fact-discovered" id="factDiscovered">✓ Anchor saved to memory</span>
+        <button class="btn btn--mini" id="factNext">Next anchor →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
