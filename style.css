@@ -32,6 +32,9 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
+/* keep `hidden` working on elements whose class sets a display value */
+[hidden] { display: none !important; }
+
 html { scroll-behavior: smooth; }
 
 body {
